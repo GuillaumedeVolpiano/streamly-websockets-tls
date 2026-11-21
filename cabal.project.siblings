@@ -8,3 +8,4 @@ optional-packages:
   ../streamly-http
   ../streamly-network-tls
   ../streamly-websockets
+  ../streamly-network-tcp

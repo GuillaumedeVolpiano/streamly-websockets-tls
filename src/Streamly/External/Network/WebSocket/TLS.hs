@@ -27,9 +27,6 @@ module Streamly.External.Network.WebSocket.TLS
   , serveSecureSocket
   , Credentials
   , loadCredentials
-
-    -- * Transports
-  , tlsTransport
   ) where
 
 import Control.Exception (bracket, throwIO, try)
@@ -38,7 +35,7 @@ import Data.ByteString qualified as BS
 import Data.ByteString.Char8 qualified as BS8
 import Data.Char (toLower)
 import Network.Socket qualified as Net
-import Streamly.External.Network.HTTP (HttpError (..), Transport (..))
+import Streamly.External.Network.HTTP (HttpError (..))
 import Streamly.External.Network.HTTP.URL (Scheme (..), Url (..), parseUrl)
 import Streamly.External.Network.TLS (Certificates (..), Credentials, loadCredentials)
 import Streamly.External.Network.TLS qualified as Tls
@@ -82,7 +79,7 @@ withConnectionAt trusted scheme settings use = case scheme of
   Http -> withConnection settings use
   Https -> do
     let secure = (Tls.config settings.host settings.port) {Tls.certificates = trusted, Tls.connectTimeout = settings.openTimeout}
-    opened <- try (Tls.withConnection secure (\connection -> withConnectionOver (tlsTransport connection) settings use))
+    opened <- try (Tls.withConnection secure (\connection -> withConnectionOver (Tls.transport connection) settings use))
     -- One error for a connection that is not open in time, whatever the
     -- scheme.
     either (\Tls.ConnectTimedOut -> throwIO OpenTimedOut) pure opened
@@ -101,8 +98,4 @@ serveSecure credentials host port options handler =
 serveSecureSocket :: Credentials -> Net.Socket -> ServerOptions -> (Upgrade -> Connection -> IO ()) -> IO ()
 serveSecureSocket credentials listener options handler = serveSocketWith listener $ \peer ->
   Tls.acceptConnection credentials options.openTimeout peer $ \connection ->
-    acceptOver (tlsTransport connection) options handler
-
--- | A TLS connection as a transport for a WebSocket.
-tlsTransport :: Tls.Connection -> Transport
-tlsTransport connection = Transport {send = Tls.send connection, receive = Tls.received connection}
+    acceptOver (Tls.transport connection) options handler
