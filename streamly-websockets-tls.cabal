@@ -29,12 +29,20 @@ source-repository head
   location: https://github.com/GuillaumedeVolpiano/streamly-websockets-tls.git
 
 common shared
-  default-language:   GHC2024
+  default-language:   GHC2021
   default-extensions:
+    DataKinds
+    DerivingStrategies
+    DisambiguateRecordFields
     DuplicateRecordFields
+    ExplicitNamespaces
+    GADTs
+    LambdaCase
+    MonoLocalBinds
     NoFieldSelectors
     OverloadedRecordDot
     OverloadedStrings
+    RoleAnnotations
 
   ghc-options:
     -Wall -Wcompat -Wredundant-constraints -Wmissing-deriving-strategies
@@ -45,7 +53,7 @@ library
   hs-source-dirs:  src
   exposed-modules: Streamly.External.Network.WebSocket.TLS
   build-depends:
-    , base                  ^>=4.21
+    , base                  >=4.19 && <4.22
     , bytestring            ^>=0.12
     , network               ^>=3.2
     , streamly-http         ^>=0.3
@@ -60,7 +68,7 @@ test-suite streamly-websockets-tls-test
   ghc-options:    -threaded
   build-depends:
     , async                    ^>=2.2
-    , base                     ^>=4.21
+    , base                     >=4.19 && <4.22
     , bytestring               ^>=0.12
     , network                  ^>=3.2
     , stm                      ^>=2.5
