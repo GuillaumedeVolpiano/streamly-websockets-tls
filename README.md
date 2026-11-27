@@ -14,8 +14,9 @@ A client:
 ```haskell
 {-# LANGUAGE OverloadedStrings #-}
 
-import Streamly.External.Network.WebSocket
-import Streamly.External.Network.WebSocket.TLS
+import Streamly.External.Network.WebSocket (Message (TextMessage), receive,
+                                            send)
+import Streamly.External.Network.WebSocket.TLS (withUrl)
 
 main :: IO ()
 main = withUrl "wss://example.org/chat" $ \connection -> do
@@ -28,16 +29,17 @@ A server over TLS that sends back what it receives:
 ```haskell
 {-# LANGUAGE OverloadedStrings #-}
 
-import Streamly.Data.Fold qualified as Fold
-import Streamly.Data.Stream qualified as Stream
-import Streamly.External.Network.WebSocket.Server
-import Streamly.External.Network.WebSocket.TLS
+import Streamly.Data.Fold (drainMapM)
+import Streamly.Data.Stream (fold)
+import Streamly.External.Network.WebSocket.Server (defaultServerOptions,
+                                                   messages, send)
+import Streamly.External.Network.WebSocket.TLS (loadCredentials, serveSecure)
 
 main :: IO ()
 main = do
   credentials <- loadCredentials "certificate.pem" "key.pem"
   serveSecure credentials "0.0.0.0" 8443 defaultServerOptions $ \_ connection ->
-    Stream.fold (Fold.drainMapM (send connection)) (messages connection)
+    fold (drainMapM (send connection)) (messages connection)
 ```
 
 ## What it gives
