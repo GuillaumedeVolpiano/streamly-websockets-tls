@@ -1,6 +1,6 @@
 cabal-version:   3.12
 name:            streamly-websockets-tls
-version:         0.1.0.3
+version:         0.1.0.0
 synopsis:        Secure WebSockets, and WebSockets by URL, with Streamly
 description:
   The convenient face of streamly-websockets: open a WebSocket from its
@@ -10,8 +10,8 @@ description:
 homepage:        https://github.com/GuillaumedeVolpiano/streamly-websockets-tls
 license:         BSD-3-Clause
 license-file:    LICENSE
-author:          GuillaumedeVolpiano
-maintainer:      xavier@wheredoibegin.fr
+author:          Xavier Dectot
+maintainer:      Xavier Dectot <xavier@wheredoibegin.fr>
 category:        Network, Web, Streamly
 build-type:      Simple
 tested-with:     GHC ==9.8.4 || ==9.10.3 || ==9.12.4
@@ -56,9 +56,9 @@ library
     , base                  >=4.19 && <4.22
     , bytestring            ^>=0.12
     , network               ^>=3.2
-    , streamly-http         ^>=0.3
-    , streamly-network-tls  ^>=0.2
-    , streamly-websockets   ^>=0.3
+    , streamly-http         ^>=0.1
+    , streamly-network-tls  ^>=0.1
+    , streamly-websockets   ^>=0.1
 
 test-suite streamly-websockets-tls-test
   import:         shared
