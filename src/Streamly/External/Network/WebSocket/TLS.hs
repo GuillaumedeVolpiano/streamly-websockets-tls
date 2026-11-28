@@ -7,8 +7,9 @@
 -- (@ws@) and TLS (@wss@), and serve WebSockets over TLS.
 --
 -- > {-# LANGUAGE OverloadedStrings #-}
--- > import Streamly.External.Network.WebSocket
--- > import Streamly.External.Network.WebSocket.TLS
+-- > import Streamly.External.Network.WebSocket (Message (TextMessage), receive,
+-- >                                             send)
+-- > import Streamly.External.Network.WebSocket.TLS (withUrl)
 -- >
 -- > main :: IO ()
 -- > main = withUrl "wss://example.org/chat" $ \connection -> do

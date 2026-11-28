@@ -3,10 +3,10 @@
 Secure WebSockets, and WebSockets by URL, with
 [Streamly](https://streamly.composewell.com/). This is the convenient face
 of
-[streamly-websockets](https://github.com/GuillaumedeVolpiano/streamly-websockets):
+[streamly-websockets](https://hackage.haskell.org/package/streamly-websockets):
 the scheme of a URL (`ws` or `wss`) chooses between plain TCP and TLS
 (through
-[streamly-network-tls](https://github.com/GuillaumedeVolpiano/streamly-network-tls)),
+[streamly-network-tls](https://hackage.haskell.org/package/streamly-network-tls)),
 and a server can serve over TLS.
 
 A client:
@@ -53,7 +53,9 @@ main = do
 
 ## Building
 
-The libraries this package is built on are not on Hackage yet:
-`cabal.project` fetches them from GitHub, at their releases. To build
-against copies checked out next to this repository instead, pass
+To build against copies of the libraries this package is built on
+([streamly-websockets](https://hackage.haskell.org/package/streamly-websockets),
+[streamly-network-tls](https://hackage.haskell.org/package/streamly-network-tls),
+[streamly-http](https://hackage.haskell.org/package/streamly-http))
+checked out next to this repository, pass
 `--project-file=cabal.project.siblings`.
